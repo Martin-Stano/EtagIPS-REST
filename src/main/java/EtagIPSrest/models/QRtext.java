@@ -16,7 +16,7 @@ public class QRtext {
 
         DecimalFormat decimalFormat = new DecimalFormat("#,##0.00", decimalFormatSymbols);
         decimalFormat.setGroupingUsed(false);
-        this.qrText="K:PT|V:01|C:1|R:265201031000620761|N:RADUN AVIA|I:RSD"+decimalFormat.format(amount)+"|SF:289|S:IPS Prodaja - test|M:5311|RP:"+creditTransferIdentificator;
+        this.qrText="K:PT|V:01|C:1|R:265201031000620761|N:RADUN AVIA|I:RSD"+decimalFormat.format(amount)+"|SF:221|M:5311|RP:"+creditTransferIdentificator;
     }
     public String getQrText(){
         return qrText;

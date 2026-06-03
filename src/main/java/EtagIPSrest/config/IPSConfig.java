@@ -19,6 +19,7 @@ public class IPSConfig {
     String account;
     String mcc;
     String displayPort;
+    String url;
 
 
 
@@ -38,7 +39,10 @@ public class IPSConfig {
             setTerminalIdentificator(ini.get("General").fetch("terminalIdentificator", "NO"));
             setAccount(ini.get("General").fetch("account", "NO"));
             setMcc(ini.get("General").fetch("MCC", "NO"));
+            setUrl((ini.get("General").fetch("url", "https://tipspksecomm.raiffeisenbank.rs")));
+
             setDisplayPort((ini.get("Display").fetch("port", "0")));
+
 
 
         } catch (Exception e) {
@@ -124,6 +128,14 @@ public class IPSConfig {
 
     public void setMcc(String mcc) {
         this.mcc = mcc;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
     }
 
     public String getDisplayPort() {

@@ -1,5 +1,6 @@
 package EtagIPSrest.IPS_API;
 
+import EtagIPSrest.config.IPSConfig;
 import EtagIPSrest.models.BankCommunication.*;
 import EtagIPSrest.models.CreditTransferIdentificator;
 import EtagIPSrest.utilities.IPSLogger;
@@ -27,6 +28,23 @@ public class PaytenAPI {
 
     private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
     private static final ConcurrentHashMap<String, Call> activeCalls = new ConcurrentHashMap<>();
+    private String url;
+
+    public PaytenAPI(){
+        setUrl();
+
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl() {
+        IPSConfig config= new IPSConfig();
+        config.loadConfiguration();
+        this.url = config.getUrl();
+        System.out.println("URL:"+this.url);
+    }
 
     public static String requestBodyToString(RequestBody requestBody) throws IOException {
         Buffer buffer = new Buffer();
@@ -43,7 +61,7 @@ public class PaytenAPI {
     }
 
 
-    public static ResponseCTStatus sendCTStatus(RequestCTStatus requestCTStatus, String token){
+    public ResponseCTStatus sendCTStatus(RequestCTStatus requestCTStatus, String token){
 
         ResponseCTStatus responseCTStatus=null;
         String reqId = "12345";
@@ -55,7 +73,7 @@ public class PaytenAPI {
 
             IPSLogger.log("INFO: sendCTStatus-Request:"+gson.toJson(requestCTStatus));
             Request request = new Request.Builder()
-                    .url("https://tipspksecomm.raiffeisenbank.rs/ips/v1/checkCTStatus")
+                    .url(this.getUrl()+"/ips/v1/checkCTStatus")
                     .post(formBody)
                     .header("Accept", "application/json")
                     .header("Content-Type", "application/json")
@@ -106,7 +124,7 @@ public class PaytenAPI {
 
     }
 
-    public static ResponseToPay sendRequestToPay(RequestToPay requestToPay, String token){
+    public ResponseToPay sendRequestToPay(RequestToPay requestToPay, String token){
         ResponseToPay responseToPay=null;
         try {
             Gson gson = new GsonBuilder().serializeNulls().create();
@@ -122,7 +140,7 @@ public class PaytenAPI {
 
             ResponseToken responseToken=sendGenerateToken(requestToken);*/
             Request request = new Request.Builder()
-                    .url("https://tipspksecomm.raiffeisenbank.rs/ips/v1/requestToPay")
+                    .url(this.getUrl()+"/ips/v1/requestToPay")
                     .post(formBody)
                     .header("Accept", "application/json")
                     .header("Content-Type", "application/json")
@@ -163,7 +181,7 @@ public class PaytenAPI {
 
     }
 
-    public static ResponsePaymentReturn sendPaymentReturn(RequestPaymentReturn requestPaymentReturn, String token){
+    public ResponsePaymentReturn sendPaymentReturn(RequestPaymentReturn requestPaymentReturn, String token){
         ResponsePaymentReturn responsePaymentReturn=null;
         try {
             Gson gson = new GsonBuilder().serializeNulls().create();
@@ -173,7 +191,7 @@ public class PaytenAPI {
             System.out.println("requestPaymentReturn json:"+gson.toJson(requestPaymentReturn));
             IPSLogger.log("INFO: sendPaymentReturn-requestPaymentReturn:"+gson.toJson(requestPaymentReturn));
             Request request = new Request.Builder()
-                    .url("https://tipspksecomm.raiffeisenbank.rs/ips/v1/paymentReturn")
+                    .url(this.getUrl()+"/ips/v1/paymentReturn")
                     .post(formBody)
                     .header("Accept", "application/json")
                     .header("Content-Type", "application/json")
@@ -214,7 +232,7 @@ public class PaytenAPI {
 
     }
 
-    public static ResponseToken sendGenerateToken(RequestToken requestToken){
+    public ResponseToken sendGenerateToken(RequestToken requestToken){
         ResponseToken responseToken=null;
         try {
             Gson gson = new GsonBuilder().serializeNulls().create();
@@ -225,7 +243,7 @@ public class PaytenAPI {
             System.out.println(requestBodyToString(formBody));
 
             Request request = new Request.Builder()
-                    .url("https://tipspksecomm.raiffeisenbank.rs/res/v1/generateToken")
+                    .url(this.getUrl()+"/res/v1/generateToken")
                     .post(formBody)
                     .header("Accept", "application/json")
                     .header("Content-Type", "application/json")

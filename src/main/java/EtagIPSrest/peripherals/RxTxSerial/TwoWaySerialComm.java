@@ -15,39 +15,44 @@ public class TwoWaySerialComm implements SerialPortEventListener
 
     public void connect ( String portName, String message ) throws Exception
     {
-        CommPortIdentifier portIdentifier = CommPortIdentifier.getPortIdentifier(portName);
-        if ( portIdentifier.isCurrentlyOwned() )
-        {
-            System.out.println("Error: Port is currently in use");
-        }
-        else
-        {
-            CommPort commPort = portIdentifier.open(this.getClass().getName(),2000);
 
-            if ( commPort instanceof SerialPort )
-            {
-                SerialPort serialPort = (SerialPort) commPort;
-                serialPort.setSerialPortParams(9600,SerialPort.DATABITS_8,SerialPort.STOPBITS_1,SerialPort.PARITY_NONE);
+            CommPortIdentifier portIdentifier = CommPortIdentifier.getPortIdentifier(portName);
+            if (portIdentifier.isCurrentlyOwned()) {
+                System.out.println("Error: Port is currently in use");
 
-                InputStream in = serialPort.getInputStream();
-                input = new BufferedReader(new InputStreamReader(serialPort.getInputStream()));
-                OutputStream out = serialPort.getOutputStream();
-                serialPort.addEventListener(this);
-                serialPort.notifyOnDataAvailable(true);
-               // (new Thread(new SerialReader(in))).start();
-               // (new Thread(new SerialWriter(out))).start();
-                SerialSender sender = new SerialSender(out);
-                sender.send(message);
-                Thread.sleep(100);
-                serialPort.close();
+            } else {
+                CommPort commPort = portIdentifier.open(this.getClass().getName(), 2000);
+
+                if (commPort instanceof SerialPort) {
+                    SerialPort serialPort = (SerialPort) commPort;
+                    try {
+                    serialPort.setSerialPortParams(9600, SerialPort.DATABITS_8, SerialPort.STOPBITS_1, SerialPort.PARITY_NONE);
+
+                    InputStream in = serialPort.getInputStream();
+                    input = new BufferedReader(new InputStreamReader(serialPort.getInputStream()));
+                    OutputStream out = serialPort.getOutputStream();
+                    serialPort.addEventListener(this);
+                    serialPort.notifyOnDataAvailable(true);
+                    // (new Thread(new SerialReader(in))).start();
+                    // (new Thread(new SerialWriter(out))).start();
+                    SerialSender sender = new SerialSender(out);
+                    sender.send(message);
+                    Thread.sleep(100);
+                    serialPort.close();
+                    }
+                    catch (Exception ex){
+
+                    }
+                    finally{
+                        serialPort.close();
+                    }
+
+                } else {
+                    System.out.println("Error: Only serial ports are handled by this example.");
+                }
 
             }
-            else
-            {
-                System.out.println("Error: Only serial ports are handled by this example.");
-            }
 
-        }
     }
 
     public synchronized void serialEvent(SerialPortEvent oEvent) {

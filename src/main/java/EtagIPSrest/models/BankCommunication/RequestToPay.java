@@ -135,9 +135,10 @@ public class RequestToPay {
         this.paymentPurpose = paymentPurpose;
     }
 
-    public void readFromQRtext(String QRtext){
+    public boolean readFromQRtext(String QRtext){
         System.out.println("Usao u readFromQRtext:");
-        RequestToPay requestToPay=new RequestToPay();
+      //  RequestToPay requestToPay=new RequestToPay();
+        boolean QRcodeValid=true;
         String[] splitString = QRtext.split("\\|");
         for (String s: splitString) {
             //Do your stuff here
@@ -145,6 +146,18 @@ public class RequestToPay {
             String[] tmpString = s.split(":");
 
             switch(tmpString[0]){
+                case "K":
+                    if (!tmpString[1].equals("PK"))
+                    {
+                        QRcodeValid=false;
+                    }
+                    break;
+                case "C":
+                    if (!tmpString[1].equals("1"))
+                    {
+                        QRcodeValid=false;
+                    }
+                    break;
                 case "O":
                     this.setDebtorAccountNumber(tmpString[1]);
                     break;
@@ -157,12 +170,33 @@ public class RequestToPay {
                 case "JS":
                     this.setOneTimeCode(tmpString[1]);
                     break;
+
             }
 
         }
+        QRcodeValid=QRcodeValid && this.checkQRdata();
+        System.out.println("QRcodeValid:"+QRcodeValid);
+        return QRcodeValid;
 
+    }
 
-
+    private boolean checkQRdata()
+    {
+        boolean dataIsValid=true;
+        if (this.getDebtorAccountNumber()==null)
+        {
+            dataIsValid=false;
+        }
+        if (this.getDebtorReference()==null)
+        {
+            dataIsValid=false;
+        }
+        if (this.getOneTimeCode()==null)
+        {
+            dataIsValid=false;
+        }
+        System.out.println("dataIsValid:"+dataIsValid);
+        return dataIsValid;
     }
 
 /*  @JsonAnyGetter

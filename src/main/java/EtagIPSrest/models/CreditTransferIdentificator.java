@@ -31,6 +31,7 @@ public class CreditTransferIdentificator {
     public String getCreditTransferIdentificator()
     {
 
+        System.out.println("*** getCreditTransferIdentificator ***");
         String identificator="";
         int dayOfYear = LocalDate.now().getDayOfYear();
         CTI cti=readCTI();

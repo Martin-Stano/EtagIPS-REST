@@ -12,7 +12,8 @@ public class RequestPaymentReturn {
 
     @SerializedName("terminalIdentificator")
     @Expose
-    private String terminalIdentificator;
+    private transient String terminalIdentificator;
+  //private String terminalIdentificator;
 
     @SerializedName("creditTransferAmount")
     @Expose
